@@ -1,0 +1,30 @@
+<!-- ... existing code ... -->
+.btn-danger{background:var(--danger);color:#FFF}
+.app-footer{margin-top:8px;padding:18px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:.82rem;color:var(--text-secondary)}
+.footer-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px}
+.footer-link{background:none;border:none;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--secondary);text-decoration:none;cursor:pointer;padding:4px 6px;border-radius:6px;transition:all var(--transition)}
+.footer-link:hover{color:var(--primary);background:var(--primary-soft)}
+.footer-dot{color:var(--text-muted);font-size:.75rem}
+.footer-copy{font-size:.78rem;color:var(--text-muted)}
+@media(max-width:600px){
+<!-- ... existing code ... -->
+</section></div>
+<footer class="app-footer" aria-label="Site footer"><div class="footer-links"><a href="https://regcael.github.io/myland" target="_blank" rel="noopener noreferrer" class="footer-link">Back to Myland (regcael.github.io/myland)</a><span class="footer-dot" aria-hidden="true">·</span><button type="button" class="footer-link" id="terms-btn">Terms of Use</button><span class="footer-dot" aria-hidden="true">·</span><button type="button" class="footer-link" id="privacy-btn">Privacy Policy</button></div><p class="footer-copy">&copy; 2026 LeahAnchor &middot; LeahOS / Regina Caeli. All rights reserved.</p></footer>
+<div class="tour-popover" id="tour-popover" role="dialog" aria-label="Quick Tour">
+<!-- ... existing code ... -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><h3 class="modal-title" id="modal-title">Confirm Action</h3><p class="modal-body" id="modal-body">Are you sure?</p><div class="modal-actions"><button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button><button type="button" class="btn btn-danger" id="modal-confirm">Confirm</button></div></div></div>
+<div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title"><div class="modal-box"><h3 class="modal-title" id="legal-title"></h3><p class="modal-body" id="legal-body"></p><div class="modal-actions"><button type="button" class="btn btn-primary" id="legal-close" style="margin-left:0">Close</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>(()=>{'use strict';
+// ... existing code ...
+const _0x0a=['Y29udGV4dG1lbnU=','a2V5ZG93bg==','SU5QVVQ=','VEVYVEFSRUE=','RjEy','RE9NQ29udGVudExvYWRlZA==','bGVhaGFuY2hvcl9lbnRyaWVz','bGVhaGFuY2hvcl9wYWxldHRl','bGVhaGFuY2hvcl9tb2Rl','bGVhaGFuY2hvcl92b2ljZQ==','MjAyNi0xMi0wMQ==','U3RhcnRlZCBvbiB0d28gY29uY2VwdHMgaW4gRk0=','TXkgZGF1Z2h0ZXIgaGlkIG15IHBob25lIC4uLiBDb25zZXF1ZW50bHkgSSBnb3QgYSByZWFzb24gdG8gc3RheSBvZmYgb2YgaXQgZm9yIDMwIG1pbnV0ZXM=','SSBtYWRlIGEgbG9uZyBib2R5IHBpbGxvdyB3aXRoIG15IGRhdWdodGVyJ3MgcmVjeWNsZWQgYmFieSBiZWQgYW5kIGFuIG9sZCB0b3JuIGRvdWJsZSBiZWRzaGVldA==','MjAyNi0xMi0wMVQxODowMDowMC4wMDBa','ZGF2ZQ==','RGF2ZQ==','8J+QlQ==','V29vZiEgUmVhZHkgdG8gbG9nIG9uZSByZWFsIHdpbiB0b2RheT8=','VGFpbCB3YWchIFNvbGlkIHByb2dyZXNzIGxvZ2dlZOKAlHlvdSBzaG93ZWQgdXAgdG9kYXkh','cGx1c2hpZQ==','TXIgUGx1c2hpZQ==','8J+nuA==','Q296eSBjaGVjay1pbiEgVGhyZWUgY29uY2VyZXRlIGFuY2hvcnMsIHplcm8gZmx1ZmYu','U29mdCBoaWdoLWZpdmUhIFlvdXIgYW5jaG9ycyBhcmUgdHVja2VkIHNhZmVseSBhd2F5Lg==','cm9iaW4=','Um9iaW4=','8J+Qpg==','Q2hpcnAhIExldCdzIHNwb3Qgd2hhdCB3ZW50IHJpZ2h0IHRvZGF5Lg==','VHdlZXQgdHdlZXQhIEFub3RoZXIgYmFieSBwaW5rIGhlYXJ0IGVhcm5lZCBvbiB5b3VyIFRpbWVsaW5lIQ==','YW5jaG9yLWNhcmQ=','RHJvcCB0aHJlZSByZWFsIHdpbnMgaGVyZeKAlGJpZyBvciB0aW55Lg==','c2F2ZS1idG4=','SGl0IHNhdmUgYW5kIGV2ZXJ5dGhpbmcgc3RheXMgc2FmZWx5IGluIHlvdXIgYnJvd3Nlci4=','Y2FsZW5kYXItY2FyZA==','RGF5cyB3aXRoIGFuY2hvcnMgZWFybiBhIGJhYnkgcGluayDwn6m3IGhlYXJ0LiBUYXAgYW55IGRhdGUgdG8gcGVlayBiYWNrLg==','cG9ydGFiaWxpdHktYWN0aW9ucw==','QmFjayB1cCB5b3VyIFRpbWVsaW5lIGFueXRpbWUgd2l0aCBvbmUgdGFwLg==','bGF2LWVtZXJhbGQ=','cHVycGxlLW1pbnQ=','bGlnaHQ=','ZGFyaw==','X19wcm90b19f','Y29uc3RydWN0b3I=','cHJvdG90eXBl','VGVybXMgb2YgVXNl','UHJpdmFjeSBQb2xpY3k=','TGVhaEFuY2hvciBpcyBwcm92aWRlZCAiYXMgaXMiIGZvciBwZXJzb25hbCBkYWlseSByZWZsZWN0aW9uIGFuZCBsb2dnaW5nLiBZb3UgYXJlIHJlc3BvbnNpYmxlIGZvciBiYWNraW5nIHVwIHlvdXIgb3duIGRhdGEgdmlhIEV4cG9ydCBKU09OIGJlZm9yZSBjbGVhcmluZyBicm93c2VyIHN0b3JhZ2UuIFVuYXV0aG9yaXplZCBjb3B5aW5nLCBjbG9uaW5nLCBvciByZWRpc3RyaWJ1dGlvbiBvZiB0aGUgYXBwIHNvdXJjZSBpcyBwcm9oaWJpdGVkLg==','TGVhaEFuY2hvciBpcyBhIDEwMCUgY2xpZW50LXNpZGUgLyBsb2NhbC1maXJzdCBhcHAuIEFsbCBlbnRyaWVzLCBwcmVmZXJlbmNlcywgYW5kIGNvbXBhbmlvbiB2b2ljZSBzZXR0aW5ncyBhcmUgc3RvcmVkIGV4Y2x1c2l2ZWx5IGluIHlvdXIgYnJvd3NlcidzIGxvY2FsU3RvcmFnZS4gTm8gc2VydmVycywgbm8gYW5hbHl0aWNzLCBubyB0cmFja2luZyBjb29raWVzLCBhbmQgbm8gdGhpcmQtcGFydHkgZGF0YSBzaGFyaW5nLiBKU09OIGV4cG9ydC9pbXBvcnQgYmFja3VwcyBoYXBwZW4gZW50aXJlbHkgb24tZGV2aWNlLg=='];
+// ... existing code ...
+const _0xf7=_0x5f('modal-cancel'),_0xf8=_0x5f('modal-confirm'),_0xf9=_0x5f('legal-modal'),_0xfa=_0x5f('legal-title'),_0xfb=_0x5f('legal-body'),_0xfc=_0x5f('legal-close'),_0xfd=_0x5f('terms-btn'),_0xfe=_0x5f('privacy-btn');
+// ... existing code ...
+if(_0xf4)_0xf4.addEventListener('click',_0x2f=>{if(_0x2f.target===_0xf4)_0x29()});
+const _0x2l=(_0x2t,_0x2b)=>{if(!_0xf9)return;_0xfa.textContent=_0x2t;_0xfb.textContent=_0x2b;_0xf9.classList.add('open')},_0x2m=()=>{if(_0xf9)_0xf9.classList.remove('open')};
+if(_0xfd)_0xfd.addEventListener('click',()=>_0x2l(_0x1b(45),_0x1b(47)));
+if(_0xfe)_0xfe.addEventListener('click',()=>_0x2l(_0x1b(46),_0x1b(48)));
+if(_0xfc)_0xfc.addEventListener('click',_0x2m);
+if(_0xf9)_0xf9.addEventListener('click',_0x2f=>{if(_0x2f.target===_0xf9)_0x2m()});
+// ... existing code ...
